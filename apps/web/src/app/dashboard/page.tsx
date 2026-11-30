@@ -5,6 +5,9 @@ import { useActionState, useEffect, useRef, useState } from "react";
 
 import { logout } from "@/lib/dashboard-auth";
 
+import { RiderFeedback } from "./(tabs)/rider_feedback";
+import { RiderSearch } from "./(tabs)/rider_search";
+import { SummaryInsights } from "./(tabs)/summary_insights";
 import SureWalkLogo from "../../../public/sure-walk-vertical.png";
 
 type Tab = "rider-search" | "summary-insights" | "rider-feedback";
@@ -596,23 +599,9 @@ const Dashboard = () => {
 
           {/* Tab panels */}
           <div className="mt-8">
-            {activeTab === "rider-search" && (
-              <div className="bg-white border border-slate-200 rounded-xl h-96 flex items-center justify-center">
-                <span className="text-base text-gray-400">Rider Search</span>
-              </div>
-            )}
-            {activeTab === "summary-insights" && (
-              <div className="bg-white border border-slate-200 rounded-xl h-96 flex items-center justify-center">
-                <span className="text-base text-gray-400">
-                  Summary Insights
-                </span>
-              </div>
-            )}
-            {activeTab === "rider-feedback" && (
-              <div className="bg-white border border-slate-200 rounded-xl h-96 flex items-center justify-center">
-                <span className="text-base text-gray-400">Rider Feedback</span>
-              </div>
-            )}
+            {activeTab === "rider-search" && <RiderSearch />}
+            {activeTab === "summary-insights" && <SummaryInsights />}
+            {activeTab === "rider-feedback" && <RiderFeedback />}
           </div>
         </div>
       </main>
