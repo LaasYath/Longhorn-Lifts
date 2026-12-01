@@ -1,14 +1,25 @@
 "use client";
 
+import {
+  CalendarDotsIcon,
+  CaretDownIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  CarIcon,
+  CheckCircleIcon,
+  ProhibitIcon,
+  TimerIcon,
+  WarningIcon,
+} from "@phosphor-icons/react";
 import Image from "next/image";
 import { useActionState, useEffect, useRef, useState } from "react";
 
 import { logout } from "@/lib/dashboard-auth";
 
+import SureWalkLogo from "../../../public/sure-walk-vertical.png";
 import { RiderFeedback } from "./(tabs)/rider_feedback";
 import { RiderSearch } from "./(tabs)/rider_search";
 import { SummaryInsights } from "./(tabs)/summary_insights";
-import SureWalkLogo from "../../../public/sure-walk-vertical.png";
 
 type Tab = "rider-search" | "summary-insights" | "rider-feedback";
 type View = "month" | "week";
@@ -125,193 +136,6 @@ function getWeeksGoingBack(beforeMonday: Date): Date[] {
   return weeks;
 }
 
-// ── Icons ──────────────────────────────────────────────────────────────────
-
-function ChevronLeft() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M15 18L9 12L15 6"
-        stroke="#0f172a"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ChevronRight() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M9 18L15 12L9 6"
-        stroke="#0f172a"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ChevronDown() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M6 9L12 15L18 9"
-        stroke="#0f172a"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function CalendarIcon() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <rect
-        x="3"
-        y="4"
-        width="18"
-        height="18"
-        rx="2"
-        stroke="#0f172a"
-        strokeWidth="2"
-      />
-      <path d="M3 9H21" stroke="#0f172a" strokeWidth="2" />
-      <path
-        d="M8 2V4M16 2V4"
-        stroke="#0f172a"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <circle cx="8" cy="13" r="1" fill="#0f172a" />
-      <circle cx="12" cy="13" r="1" fill="#0f172a" />
-      <circle cx="16" cy="13" r="1" fill="#0f172a" />
-    </svg>
-  );
-}
-
-function CarIcon() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M5 11L7 5H17L19 11"
-        stroke="#0f172a"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <rect
-        x="2"
-        y="11"
-        width="20"
-        height="7"
-        rx="2"
-        stroke="#0f172a"
-        strokeWidth="2"
-      />
-      <circle
-        cx="7"
-        cy="18"
-        r="2"
-        fill="white"
-        stroke="#0f172a"
-        strokeWidth="2"
-      />
-      <circle
-        cx="17"
-        cy="18"
-        r="2"
-        fill="white"
-        stroke="#0f172a"
-        strokeWidth="2"
-      />
-      <path d="M2 14H22" stroke="#0f172a" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-function CheckCircleIcon() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="9" stroke="#0f172a" strokeWidth="2" />
-      <path
-        d="M8 12L11 15L16 9"
-        stroke="#0f172a"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ProhibitIcon() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="9" stroke="#0f172a" strokeWidth="2" />
-      <path
-        d="M5.636 5.636L18.364 18.364"
-        stroke="#0f172a"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function StopwatchIcon() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="13" r="8" stroke="#0f172a" strokeWidth="2" />
-      <path
-        d="M12 9V13L14.5 15.5"
-        stroke="#0f172a"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M9.5 2.5H14.5"
-        stroke="#0f172a"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M19.5 5L21 6.5"
-        stroke="#0f172a"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function AlertIcon() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
-        stroke="#0f172a"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M12 9V13"
-        stroke="#0f172a"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <circle cx="12" cy="17" r="1" fill="#0f172a" />
-    </svg>
-  );
-}
-
 // ── StatCard ───────────────────────────────────────────────────────────────
 
 type StatCardProps = { title: string; value: string; icon: React.ReactNode };
@@ -419,14 +243,14 @@ const Dashboard = () => {
               className="bg-white border border-slate-400 rounded-xl p-3 hover:bg-slate-50 transition-colors"
               aria-label="Previous month"
             >
-              <ChevronLeft />
+              <CaretLeftIcon size={24} color="#0f172a" />
             </button>
             <button
               onClick={goForward}
               className="bg-white border border-slate-400 rounded-xl p-3 hover:bg-slate-50 transition-colors"
               aria-label="Next month"
             >
-              <ChevronRight />
+              <CaretRightIcon size={24} color="#0f172a" />
             </button>
           </div>
 
@@ -462,11 +286,11 @@ const Dashboard = () => {
                 onClick={() => setDropdownOpen((o) => !o)}
                 className="bg-white border border-slate-400 rounded-xl flex items-center gap-2.5 px-5 py-3.5 hover:bg-slate-50 transition-colors"
               >
-                <CalendarIcon />
+                <CalendarDotsIcon size={24} color="#0f172a" />
                 <span className="text-base font-medium text-slate-900 leading-[1.5]">
                   {dropdownLabel}
                 </span>
-                <ChevronDown />
+                <CaretDownIcon size={24} color="#0f172a" />
               </button>
 
               {dropdownOpen && (
@@ -560,23 +384,31 @@ const Dashboard = () => {
 
         {/* Stats cards */}
         <div className="flex gap-6">
-          <StatCard title="Total Requests" value="6,953" icon={<CarIcon />} />
+          <StatCard
+            title="Total Requests"
+            value="6,953"
+            icon={<CarIcon size={24} color="#0f172a" />}
+          />
           <StatCard
             title="Completed Rides"
             value="XXXX"
-            icon={<CheckCircleIcon />}
+            icon={<CheckCircleIcon size={24} color="#0f172a" />}
           />
           <StatCard
             title="Cancelled Rides"
             value="992"
-            icon={<ProhibitIcon />}
+            icon={<ProhibitIcon size={24} color="#0f172a" />}
+          />
+          <StatCard
+            title="Missed Rides"
+            value="15"
+            icon={<WarningIcon size={24} color="#0f172a" />}
           />
           <StatCard
             title="Average Wait Time"
             value="7 min"
-            icon={<StopwatchIcon />}
+            icon={<TimerIcon size={24} color="#0f172a" />}
           />
-          <StatCard title="Missed Rides" value="15" icon={<AlertIcon />} />
         </div>
 
         {/* Tabs */}

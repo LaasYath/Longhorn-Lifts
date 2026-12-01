@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  CaretDownIcon,
+  CarSimpleIcon,
+  ExportIcon,
+} from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 
 // ── Constants ──────────────────────────────────────────────────────────────
@@ -21,50 +26,6 @@ const TABLE_COLUMNS = [
   "Location",
   "Van",
 ];
-
-// ── Icons ──────────────────────────────────────────────────────────────────
-
-function ChevronDown() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M6 9L12 15L18 9"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function CarSimpleIcon() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor">
-      <path d="M240,104H221.46L192.6,41.35A16,16,0,0,0,178.09,32H77.91A16,16,0,0,0,63.4,41.35L34.54,104H16a8,8,0,0,0,0,16H32v80a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V120h16a8,8,0,0,0,0-16ZM77.91,48H178.09l24.44,56H53.47ZM208,200H48V120H208Z" />
-    </svg>
-  );
-}
-
-function ExportIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M12 3v12M12 3L8 7M12 3L16 7"
-        stroke="white"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M3 17v2a2 2 0 002 2h14a2 2 0 002-2v-2"
-        stroke="white"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 // ── MultiSelect ────────────────────────────────────────────────────────────
 
@@ -108,9 +69,9 @@ function MultiSelect({ label, options, selected, onChange }: MultiSelectProps) {
         onClick={() => setOpen((o) => !o)}
         className="bg-slate-100 border border-slate-400 rounded-xl flex items-center gap-2.5 px-[21px] py-[13px] text-base font-medium text-slate-900 hover:bg-slate-200 transition-colors whitespace-nowrap"
       >
-        <CarSimpleIcon />
+        <CarSimpleIcon size={24} />
         {displayLabel}
-        <ChevronDown />
+        <CaretDownIcon size={16} />
       </button>
 
       {open && (
@@ -249,7 +210,7 @@ export function RiderSearch() {
             onClick={() => setShowExportConfirm(true)}
             className="bg-slate-950 rounded-xl flex items-center gap-2.5 px-[21px] py-[13px] text-base font-medium text-white hover:bg-slate-800 transition-colors whitespace-nowrap"
           >
-            <ExportIcon />
+            <ExportIcon size={18} color="white" />
             Export CSV
           </button>
         </div>
